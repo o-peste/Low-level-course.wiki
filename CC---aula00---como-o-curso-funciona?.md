@@ -50,7 +50,7 @@ para saber mais. Como essa aula foi somente sobre o curso em si, não há muitas
 
 1. Os sistemas embarcados são computadores, assim como o seu celular ou PC, mas o que diferencia eles é a sua especialidade, sistemas embarcados tem estrutura (tanto de hardware quanto software) bem especifica para seus propósitos → um computador com finalidade especial, não geral (como seu PC)
 
-2. A stack ou pilha, é uma área em qualquer programa onde as variáveis (espaços de memória que este programa esta utilizando) são guardadas para uso futuro, e seu nome vem da forma como essa informação é guardada. A imagem demonstra o funcionamento:
+2. A stack ou pilha, é uma área em qualquer programa onde as variáveis (espaços de memória que este programa esta utilizando) são guardadas para uso futuro, e seu nome vem da forma como essa informação é guardada. A imagem demonstra o funcionamento:![Stack](https://github.com/o-peste/Low-level-course/blob/master/imagens/stack.jpg)
 
 3. Registradores são pequeno espaços de memoria presentes no processador. Pela necessidade de operações rápidas e práticas, esses registradores são mais velozes que a memória ram, mas pelo seu alto custo, são em pequena quantidade em cada processador.
 

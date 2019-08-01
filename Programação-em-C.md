@@ -61,3 +61,5 @@ Caso você não tenha percebido, a sequência da caracteres “\n” não foi im
 Alguns outros caracteres de escape são:
 * \t → para tabulação.
 * \b → para espaço (backspace).
+
+Link para ver alguns outros caracteres de escape: https://pt.wikibooks.org/wiki/Programar_em_C/Seq%C3%BC%C3%AAncias_de_escape

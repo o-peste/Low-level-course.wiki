@@ -56,7 +56,8 @@ Como C é feito em blocos, você utilizará o tempo todo {} e () e eles tem fun�
 
 ### Escape sequence
 
-Caso você não tenha percebido, a sequência da caracteres “\n” não foi impressa na tela, mas por que? Porque essa é uma sequência de escape, ela é usada para se referir a algum caractere que não é possível escrever, ou por ser difícil ou por ser “invisível”, como o enter (quebra de linha) que é justamente o que esse “\n” faz, ele diz ao printf que é necessário colocar uma quebra de linha após “hello world!” e sem ela, a próxima chamada de printf ficaria na mesma linha de do último. Faça o teste usando o programa hellojun.c, e veja o que acontece.
-● Alguns outros caracteres de escape são:
-● \t → para tabulação
-● \b → para espaço (backspace)
+Caso você não tenha percebido, a sequência da caracteres “\n” não foi impressa na tela, mas por que? Porque essa é uma sequência de escape, ela é usada para se referir a algum caractere que não é possível escrever, ou por ser difícil ou por ser “invisível”, como o enter (quebra de linha) que é justamente o que esse “\n” faz, ele diz ao printf que é necessário colocar uma quebra de linha após “hello world!” e sem ela, a próxima chamada de printf ficaria na mesma linha de do último. Faça o teste usando o programa hellojun.c, e veja o que acontece. 
+
+Alguns outros caracteres de escape são:
+* \t → para tabulação.
+* \b → para espaço (backspace).

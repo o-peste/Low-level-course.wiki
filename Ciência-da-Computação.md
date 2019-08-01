@@ -76,3 +76,32 @@ Essa imagem foi retirada do livro: Tanenbaum • Austin “Organização estrutu
 E por hoje é só pessoal :)
 
 ***
+
+## Aula_02
+
+### O que veremos nessa aula
+
+Os tópicos apresentados nessa aula serão:
+
+* Bibliotecas (estática e dinâmica)
+* Chamadas de sistema (syscalls)
+
+### Salvando do trabalho
+
+Bibliotecas... As famosas bibliotecas, elas aparecem para salvar teu dia com códigos prontos, onde funções podem executar exatamente o que você queria, sem a necessidade de codificar aquilo na mão (fazer uma implementação). Mas você sabe como elas funcionam? e ainda mais importante, sabe a diferenças entre os tipos de bibliotecas?
+
+### Bibliotecas em C
+
+Se você está acompanhando as aulas de programação em C, já deve ter notado (e muito) o uso de stdio.h, e você deve ter notado que eu chamo ela de biblioteca, mas sinto em dizer que isso é somente uma convenção (imagina quem só ver as aulas de programação... Não vão entender como as coisas realmente funcionam :/), pois esse arquivo é somente o cabeçalho (header, por isso do .h) da biblioteca real, é nesse arquivo onde existem as macros (também conhecidas como microinstruções, são aquelas estruturas que eu disse que o preprocessador analisa na compilação, levando em consideração a arquitetura, sistema operacional, etc), definição das funções, entre outras. Esse arquivo contém as principais informações sobre a biblioteca (podemos dizer, para simplificar, que esse arquivo é um resumo da biblioteca, ele te dá as funções, mas o código delas está em outro lugar) e será muito usado quando você quiser incluir funcionalidades criadas por outros programadores em seu código (ou até mesmo suas funcionalidades, já que você também aprenderá a criar bibliotecas, mas numa aula bem futura). Essas bibliotecas que usamos em nossos códigos são estáticas, não sabe o que é isso? Vamos ver agora ;)
+
+### Mas quais os tipos?
+
+Bibliotecas tem basicamente dois tipos:
+
+* Estáticas: essas bibliotecas tem uma característica muito importante, basicamente a única que você precisa lembrar pois o resto é fácil de deduzir, elas são "compiladas" junto com o código, gerando um programa standlone (um executável monolítico). Mas essa foi a explicação rápida, e eu pretendo ensinar bem o que realmente acontece, então... Temos duas considerações aqui, elas não são realmente compiladas com o código, isso porque o programa já foi compilado, ela é adicionada na parte do linker (eu expliquei na primeira aula, se não viu corre lá) e não é a biblioteca inteira, isso porque a biblioteca gera alguns códigos objetos (também explicado na última aula, mas pra lembrar, códigos que já foram traduzidos) e são esses códigos que são ligados ao seu, para que o programa não fique tão pesado com outras funções que você não irá usar, inteligênte não acha? Outra característica importante é que essa biblioteca não pode ser executada diretamente, ou seja, você pode usar suas funções em seu código, mas não pode usar **ela** como executável.
+
+* Dinâmicas: dessas temos as famosas DLLs (todo mundo aqui já teve problemas com DLL né? se não teve ainda você está vivendo errado) a principal característica dessas bibliotecas é o oposto das estáticas (simples de lembrar, elas tem o mesmo propósito mas são muito diferentes), mas como assim? Bom, essas bibliotecas são executáveis e são feitas para serem usadas assim, você pode usar as funções delas, mas não interno aos seu código, elas acabarão sendo executadas fora do seu executável. Então se eu programa precisa de uma DLL para executar ele cria uma dependência, pois se não a encontrar ele não terá uma função que pode ser essêncial. Por serem executáveis separados a incompatibilidade é praticamente inexistente. As DLLs podem conter muitas funções que seu programa não usará, muitas vezes tornando-o mais pesado, além de mais lento, pois elas serão executadas em tempo de execução (diferente da primeira, que é incluída em tempo de "compilação).
+
+### Então quando usar a DLL?
+
+Apesar de parecer vantajoso usar bibliotecas estáticas sempre, isso não é a verdade, e isso porque libs (bibliotecas estáticas) podem ter muitos problemas de incompatibilidade (você adiciona uma biblioteca que não se ajusta a outra por suas funcionalidades) e esse é o principal motivo para usar DLLs, mas também há o de licenciamento.... continua

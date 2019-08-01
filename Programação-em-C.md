@@ -1,4 +1,7 @@
-## Aula 01
+## Links para as aulas:
+[01](#Aula_01) - [02](#Aula_02)
+
+## Aula_01
 
 ### Conheceste C?
 
@@ -63,3 +66,75 @@ Alguns outros caracteres de escape são:
 * \b → para espaço (backspace).
 
 Link para ver alguns outros caracteres de escape: https://pt.wikibooks.org/wiki/Programar_em_C/Seq%C3%BC%C3%AAncias_de_escape
+
+***
+
+## Aula_02
+
+### Um pequeno aviso
+
+Na aula passada eu disse que programação só se aprende treinando, certo? Então, hoje eu expando aquela frase ainda mais, programação só se aprende experimentando, então conforme eu for passando códigos, teste-os, veja o que acontece se trocar uma palavra, não coloque um “ ; “ pra ver o erro exibido, enfim, experimente o máximo que puder, e assim você vai estar mais preparado para situações que a linguagem pode te colocar. Bom, é isso, então let’s que let’s programar...
+
+### PARTE IMPORTANTE
+
+Eu vou ensinar como colocar comentários em seu programa, e agora você deve estar se perguntando "por que comentários seriam tão importantes?" Então meu amigo, por dois motivos, o primeiro é que se alguém for tentar ler seu código e não haver comentários essa pessoa não vai entender balelas nenhuma. E segundo, se você deixar um projeto por algum tempo, vamos dizer uma semana, é bem capaz que você não lembre exatamente o que cada linha de código significa, então seus comentários irão te guiar.
+
+Agora pros comentários → existem duas formas de colocar comentários em C e elas são:
+
+/* seu comentário vai aqui
+
+e ele pode ocupar várias linhas */
+
+// seu comentário vem aqui mas ele ocupa uma linha só
+
+// mas você pode utilizar dessa forma, e não precisa fechar
+
+// essa é a forma mais recente (introduzida nas ultimas versões de C)
+
+// portanto a mais recomendada
+
+O programa comentario.c exemplifica esses métodos.
+
+### Guardando na memória
+
+Vamos começar a aprender, na prática, como usar variáveis em C... Mas primeiro algumas considerações: Toda varável em C precisa ser declarada → declarar uma variável significa dar a ela algumas informações, por exemplo, você vai dizer a ela que tipo de valor você quer que ela guarde (mais tarde veremos que isso se chama tipo de dado) se é um valor numérico, uma letra, etc. Você também precisa dar um nome a ela, para que possa chamá-la (referenciá-la) quando precisar. A declaração de uma variável segue o seguinte padrão:
+
+`tipodedado nomedela;`
+
+Você também pode dar um valor a ela em sua declaração, dessa forma:
+
+`tipodedado nomedela = algum valor;`
+
+Mas vamos ver um exemplo real → olhe o arquivo variaveis.c
+
+### Variaveis.c
+
+Na primeira linha de código vemos a inclusão da biblioteca para podermos imprimir na tela (veja aula 02 de CC). Seguido da função main (a obrigatória), onde nela já vemos algo interessante, você notou que essa função começa com a palavra “int”? Essa palavra está definindo que tipo de dado essa função irá retornar (lembra do return 0? ele está retornando um valor inteiro, ou seja: -1,0,1,2,3,etc). Existem vários tipos de dados que são padrões em C, eu fiz questão de incluir os tipos mais básicos nesse arquivo, embora nós veremos alguns outros. Esses tipos são:
+
+* Int → guarda um valor inteiro, tanto positivo quanto negativo (mas não infinito, há um limite na quantidade de dígitos que um tipo pode guardar, já discutiremos isso).
+
+* Float → guarda um valor não inteiro (com ponto, na computação é chamado de ponto flutuante).
+
+* Double → também guarda um valor de ponto flutuante, mas ele tem um espaço maior de dígitos que pode armazenar.
+
+* Char → guarda apenas uma letra (C não possui uma variável que cuide de palavras, que na computação chamamos de string, mas existem estruturas que podemos implementar para isso).
+
+### Variáveis tem limite
+
+Como eu disse ali atrás, int não poderia guardar um valor infinito, isso porque quando o compilador for ler seu código, ele tem que estabelecer um valor máximo para uma variável, caso contrário, uma única variável ocuparia toda a memória ram. Por enquanto esse limite não fará diferença, pois os valores que você irá guardar na variável não serão tão grandes, porém, conforme seus códigos cresçam, talvez se faça necessário saber o valor máximo que cada tipo pode ocupar (você também verá que existem formas de ultrapassar esse tamanho máximo nesse curso, porém não nesta aula). Então aqui está uma tabela mostrando tal quantidade (do site:https://pt.wikibooks.org/wiki/Programar_em_C/Tipos_de_dados):
+
+![Tpos de dados e seus tamanhos](https://github.com/o-peste/Low-level-course/blob/master/imagens/Captura%20de%20tela_2019-07-30_11-24-00.png)
+
+### Continuando a análise
+
+Como você pode ter percebido, a função printf está um pouco diferente do que você viu anteriormente, isso porque desta vez nós não estamos passando uma string para ela, e sim variáveis, e para ela entender o que queremos passar, precisamos informá-la também. Se queremos passar uma variável com tipo inteiro (int) devemos informá-la passando uma string que diga: aqui virá um numero, fazemos isso ao passar o argumento `%d`. Por exemplo, eu tenho uma variável (int eu = 1) e eu quero imprimi-la na tela, mas printf não sabe disso, então se eu tentar fazer printf(eu) a função vai te dar um erro dizendo que ela não entendeu o que você quer passar. Mas se você disser printf(“%d”,eu) ela vai entender que no lugar de %d você quer que ela passe o valor de “eu”. Existem diferentes argumentos para diferentes tipos, são eles:
+* %d → int
+* %f → float e double
+* %c → char
+* %s → string (lembra que eu falei que n havia um tipo específico? Então, realmente não tem, mas a função printf reconhece a estrutura que implementaremos como uma string, simples não?)
+
+### Só um gostinho
+
+O último printf do código variaveis.c está imprimindo o valor de uma variável, mesmo com está variável estando “vazia”, consegue me dizer o por quê? Como não foi definido nenhum valor para essa variável, e mesmo assim estamos tentando imprimir seu valor, ela nos mostrará seu endereço de memória, o fato de uma variável poder guardar seu endereço de memória será muito útil depois quando abordarmos o conceito de ponteiro (uma variável que aponta para outra, ela seria como “cópia” da outra variável, mas não se preocupe com isso agora, será explicado em outras aulas).
+
+***

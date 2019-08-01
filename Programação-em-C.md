@@ -42,7 +42,7 @@ Se isso não resolver o problema você provavelmente esqueceu algum “ ; ” ou
 
 ### Hello.c - analisando
 
-1. A primeira linha desse código informa ao compilador que você quer que todas as funções presentes em stidio.h (uma biblioteca) sejam inclusas no código para você usar (essa é a biblioteca padrão de entra e saída, ou seja, a biblioteca padrão para colocar dados em arquivos ou na tela, além de receber informações do usuário).
+1. A primeira linha desse código informa ao compilador que você quer que todas as funções presentes em stdio.h (uma biblioteca) sejam inclusas no código para você usar (essa é a biblioteca padrão de entra e saída, ou seja, a biblioteca padrão para colocar dados em arquivos ou na tela, além de receber informações do usuário).
 2. A segunda linha é a chamada da função main (obrigatória pois é onde qualquer programa começará, você aprenderá a criar novas funções, mas main sempre iniciará o código).
 3. Na terceira linha usamos uma função definida em stdio.h para imprimir uma frase na tela (de forma simples, pois ela tem mais funcionalidades).
 4. O programa acaba quando dizemos para o programa retornar 0, e isso será explicado com detalhes na aula de CC (ciência da computação) mas basicamente isso diz ao seu sistema que o programa encerrou sem problemas.

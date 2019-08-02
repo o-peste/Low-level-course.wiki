@@ -129,3 +129,5 @@ Você já se perguntou como o sistema operacional maneja os programas que estão
 Ela foi retirada do site (com algumas modificações): https://ph7spot.com/introduction-unix-signals-system-calls/
 
 Veremos como realizar syscalls nas aulas de assembly e como funciona sua implementação nas de sistemas operacionais.
+
+***

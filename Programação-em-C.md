@@ -1,5 +1,5 @@
 ## Links para as aulas:
-[01](#Aula_01) - [02](#Aula_02)
+[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03)
 
 ## Aula_01
 
@@ -138,3 +138,113 @@ Como você pode ter percebido, a função printf está um pouco diferente do que
 O último printf do código variaveis.c está imprimindo o valor de uma variável, mesmo com está variável estando “vazia”, consegue me dizer o por quê? Como não foi definido nenhum valor para essa variável, e mesmo assim estamos tentando imprimir seu valor, ela nos mostrará seu endereço de memória, o fato de uma variável poder guardar seu endereço de memória será muito útil depois quando abordarmos o conceito de ponteiro (uma variável que aponta para outra, ela seria como “cópia” da outra variável, mas não se preocupe com isso agora, será explicado em outras aulas).
 
 ***
+
+## Aula_03
+
+### Matemática? Que?
+
+Se você acompanha as aulas de ciência da computação, sabe que o processador é, simplesmente, uma pequena placa que faz cálculos, e se você quer programar, é basicamente isso que você fará também. Mas calma, não se desespere, por mais que computação esteja intimamente ligada à matemática, de certa forma, é mais lógica matemática, nós iremos trabalhar com números? sim, mas muito mais com conjuntos, recursividade, e vários outros conceitos lógicos. Porém, hoje nós iremos lembrar da matemática básica, com os operadores da linguagem C (os aritméticos, lógicos, de comparação, enfim, vamos ver todos eles). Okay okay... Mas o que são operadores?
+
+### No coração da linguagem
+
+Operadores são a essencia de qualquer linguagem, são símbolos que realizam as operações mais básicas, fundamentais, para a construção de qualquer código, fazendo desde cálculos simples (aritméticos) até comparações lógicas, exemplo, lembra das aulas de variáveis quando no código havia `int variavel = 1`? Esse "=" é um operador de atribuição, você o verá mais a frente na aula. Essa tende a ser uma das mais importantes, então preste atenção e pratique bastante.
+
+### Os tipos:
+
+Como você deve ter percebido, existem vários tipos de operadores, sendo esses:
+
+* Aritméticos: realizam operações básicas matemáticas, como adição e subtração.
+* Lógicos: fazem comparações lógicas e retornam verdadeiro ou falso.
+* Relacionais: comparam o valor de dois objetos podendo retornar verdadeiro ou falso.
+* Bitwise: não consegui uma tradução exata, mas a explicação é simples, são operações lógicas na base binária.
+* Atribuição: operações para atribuir o valor de um objeto à outro, podendo conter outras operações matemáticas no processo.
+
+### Aritméticos
+
+Aqui está a velha matemática básica, e assim, suas regras se aplicam aqui também, por exemplo, operações de multiplicação serão cálculadas antes de adição e subtração, a resolução é feita da esquerda para a direita, etc. Agora vamos dar uma olhada (não se esqueça de colocar o ";" depois de cada exemplo):
+
+Operação | Operador | Exemplo de uso | Resultado (considere a = 0 inicialmente)
+
+* Adição | + | a = 1 + 1 | a = 2
+* Subtração | - | a = 1 - 1 | a = 0
+* Multiplicação | * | a = 1 * 1 | a = 1
+* Divisão | / | a = 1 / 1 | a = 1
+
+Essas são as mais básicas e não precisam de maior explicação, agora vamos a algumas diferentes:
+
+* Operador usado para calcular o "resto" de uma divisão, ou seja, a menor parte divisível considerando números inteiros (...-1,0,1...) | % | a = 3 % 2 | a = 1
+* Esse é usado para incrementar o valor por um | ++ | ++a ou a++ | a = 1
+* Esse é usado para decrementar o valor por um | -- | --a ou a-- | a = -1
+
+P.S.: Esses operadores de incremento e descremento tem uma peculiaridade, as operações: ++a e a++ são um pouco diferentes. Vamos supor que você está tentando atribuir a `b` o valor de `a + 1`, está operação ficaria assim `b = a + 1;`. Até ai tudo bem, mas você acha que `a` mudou? Se disse não está no caminho certo, porque nessa operação `a` somente representa seu valor, ou seja, se `a` fosse igual a 2, aquela operação seria igual a essa `b = 2 + 1;`. Com isso em mente, vamos ver a diferença entre `++a` e `a++`: considere a operação `b = a++` e `b = ++a`, com `a = 0`, qual o valor de `b` nas duas operações? Tente imaginar, somente depois olhe a resposta.
+
+R) Na primeira é 0 e na segunda é 1, porque essa operação `++a` diz ao compilador que você deseja atribuir 1 à `a` antes de atribuí-la à `b` (o ++ está na frente por isso) ja a outra, está dizendo que quer atribuir a e depois incrementá-lo. Isso também se aplica à `--`.
+
+O programa aritmeticos.c exemplifica todos esses casos.
+
+### Relacionais
+
+Enquanto está fácil eu vou te avisar, essa aula tem bastante coisa, se você quiser dar uma parada, ver um standup depois voltar, vái! vái e volta com a mente boa que essa aula tem coisa, é legal, mas tem que gostar. Agora para os operadores de comparação: (lembrando que vou seguir o mesmo padrão de explicação)
+
+* Verifica se dois elementos apresentam o mesmo valor | == | a == 0 | True (verdadeiro)
+* Verifica se dois elementos apresentam valores diferentes | != | a != 0 | False (falso)
+* Verifica se um número é maior que outro | > | a > -1 | True
+* Verifica se um número é menor que outro | < | a < 0 | False
+* Verifica se um número é maior ou igual que outro | >= | a >= 0 | True
+* Verifica se um número é menor ou igual que outro | <= | a <= 1 | False
+
+P.S.: True e False podem, e geralmente são, representados como: True sendo 1 e False sendo 0.
+
+O programa relacionais.c exemplifica todos esses casos.
+
+### Lógicos (facinho facinho)
+
+* Retorna verdadeiro se todas as operações forem verdadeiras | && ("E lógico") | a = 1 > 0 && 2 < 3 | True (1)
+* Retorna verdadeiro se uma das operações for verdadeira | || ("OU lógico") | a = 1 == 1 || 1 != 1 | True
+* Nega (inverte) as operações lógicas | ! ("NÃO lógico") | a = ! 1 > 0 && 2 < 3 | False
+
+O programa logicos.c exemplifica todos esses casos.
+
+### Bit a Bit
+
+É amigo, você sabia que essa hora iria chegar, se começou um curso de baixo nível, sabia que alguma hora teria que ligar com os maravilhosos, e tão temidos, bits. Pois bem, aqui estamos, e eu ensinarei da forma mais didática que puder aqui, no curso de C, como realizar as operações, porém, abordarei com mais detalhes em ciência da computação sobre essa base numérica, então, fique atento.
+
+P.S.: Aqui fará sentido True ser 1 e False ser 0, pois são operações lógicas aplicadas a bits.
+
+P.S.2: Quando for usar esses operadores você terá que saber fazer a tradução de binário para decimal e vice-versa (ou olhar a tabela ASCII):
+
+![Tabela ASCII](https://github.com/o-peste/Low-level-course/blob/master/imagens/ascii.png)
+
+Esta imagem é pra ajudar no processo de aprendizgem, não precisa decorá-la. Ela foi retirada do site: https://pt.wikipedia.org/wiki/Ficheiro:ASCII-Table.svg
+
+Lavando em consideração que "0" é 110000 e "1" é 110001, vamos ver os operadores:
+
+* Quando ambos os bits são 1 é colocado 1 (senão 0) | & ("NÃO binário") | a = 1 & 0 | a = 0 (110000)
+* Se um dos bits for 1 é colocado 1 | | ("OU binário") | a = 1 | 0 | a = 1 (110001)
+* Se os bits forem diferentes é colocado 1 | ^ ("XOR binário") | a = 1 ^ 0 | a = ? (000001)
+* Desloca os bits para esquerda a quantidade de casas do número (preenche com 0) | << | a = 0 << 1 | a = ? (100000)
+* Desloca os bits para direita a quantidade de casas do número (preenchimento depende da máquina) | >> | a = 0 >> 1 | a = ? (011000)
+* Leva só um elemento, inverte todos os bits | ~ ("complemento de 1") | a = ~0 | a = ? (001111)
+
+O programa bitwise.c exemplifica todos esses casos.
+
+### Atribuição
+
+* Atribui qualquer valor à qualquer variável, substituindo o valor antigo | = | a = 3 | a = 1
+* Atribui o valor da soma da própria variável pelo objeto passado | += | a += 3 é o mesmo que a = a + 3 | a = 3
+* Atribui o valor da subtração da própria variável pelo objeto passado | -= | a -= 3 é o mesmo que a = a - 3 | a = -3
+* Atribui o valor da multiplicação da própria variável pelo objeto passado | *= | a *= 3 é o mesmo que a = a * 3 | a = 0
+* Atribui o valor da divisão da pŕopria variável pelo objeto passado | /= | a /= 3 é o mesmo que a = a / 3 | a = 0
+* Atribui o valor do "E binário" da pŕopria variável pelo objeto passado | &= | a &= 1 | a = 0 (110000)
+* Atribui o valor do "OU binário" da pŕopria variável pelo objeto passado | |= | a |= 1 | a = 1 (110001)
+* Atribui o valor do "XOR binário" da pŕopria variável pelo objeto passado | ^= | a ^= 1 | a = 0 (000001)
+
+O programa atribuicao.c exemplifica todos esses casos.
+
+### Tem mais??? :o 
+
+Alguns que não tem uma classificação:
+
+* Retorna o tamanho de uma variável | sizeof() | a = sizeof(1) | a = 4 (número de bytes)
+* Retorna o endereço de qualquer variável (preenchida também) | & | a = &b | a = endereçodavariavel
+* Se uma condição for veradeira adicione x(1) senão y(2) | ?: | a = 1 > 2 ? 1:2 | a = 2

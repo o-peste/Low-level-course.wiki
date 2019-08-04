@@ -147,7 +147,7 @@ Se você acompanha as aulas de ciência da computação, sabe que o processador 
 
 ### No coração da linguagem
 
-Operadores são a essencia de qualquer linguagem, são símbolos que realizam as operações mais básicas, fundamentais, para a construção de qualquer código, fazendo desde cálculos simples (aritméticos) até comparações lógicas, exemplo, lembra das aulas de variáveis quando no código havia `int variavel = 1`? Esse "=" é um operador de atribuição, você o verá mais a frente na aula. Essa tende a ser uma das mais importantes, então preste atenção e pratique bastante.
+Operadores são a essência de qualquer linguagem, são símbolos que realizam as operações mais básicas, fundamentais, para a construção de qualquer código, fazendo desde cálculos simples (aritméticos) até comparações lógicas, exemplo, lembra das aulas de variáveis quando no código havia `int variavel = 1`? Esse "=" é um operador de atribuição, você o verá mais a frente na aula. Essa tende a ser uma das mais importantes, então preste atenção e pratique bastante.
 
 ### Os tipos:
 
@@ -161,7 +161,7 @@ Como você deve ter percebido, existem vários tipos de operadores, sendo esses:
 
 ### Aritméticos
 
-Aqui está a velha matemática básica, e assim, suas regras se aplicam aqui também, por exemplo, operações de multiplicação serão cálculadas antes de adição e subtração, a resolução é feita da esquerda para a direita, etc. Agora vamos dar uma olhada (não se esqueça de colocar o ";" depois de cada exemplo):
+Aqui está a velha matemática básica, e assim, suas regras se aplicam aqui também, por exemplo, operações de multiplicação serão calculadas antes de adição e subtração, a resolução é feita da esquerda para a direita, etc. Agora vamos dar uma olhada (não se esqueça de colocar o ";" depois de cada exemplo):
 
 Operação | Operador | Exemplo de uso | Resultado (considere a = 0 inicialmente)
 
@@ -176,7 +176,7 @@ Essas são as mais básicas e não precisam de maior explicação, agora vamos a
 * Esse é usado para incrementar o valor por um | ++ | ++a ou a++ | a = 1
 * Esse é usado para decrementar o valor por um | -- | --a ou a-- | a = -1
 
-P.S.: Esses operadores de incremento e descremento tem uma peculiaridade, as operações: ++a e a++ são um pouco diferentes. Vamos supor que você está tentando atribuir a `b` o valor de `a + 1`, está operação ficaria assim `b = a + 1;`. Até ai tudo bem, mas você acha que `a` mudou? Se disse não está no caminho certo, porque nessa operação `a` somente representa seu valor, ou seja, se `a` fosse igual a 2, aquela operação seria igual a essa `b = 2 + 1;`. Com isso em mente, vamos ver a diferença entre `++a` e `a++`: considere a operação `b = a++` e `b = ++a`, com `a = 0`, qual o valor de `b` nas duas operações? Tente imaginar, somente depois olhe a resposta.
+P.S.: Esses operadores de incremento e decremento tem uma peculiaridade, as operações: ++a e a++ são um pouco diferentes. Vamos supor que você está tentando atribuir a `b` o valor de `a + 1`, está operação ficaria assim `b = a + 1;`. Até ai tudo bem, mas você acha que `a` mudou? Se disse não está no caminho certo, porque nessa operação `a` somente representa seu valor, ou seja, se `a` fosse igual a 2, aquela operação seria igual a essa `b = 2 + 1;`. Com isso em mente, vamos ver a diferença entre `++a` e `a++`: considere a operação `b = a++` e `b = ++a`, com `a = 0`, qual o valor de `b` nas duas operações? Tente imaginar, somente depois olhe a resposta.
 
 R) Na primeira é 0 e na segunda é 1, porque essa operação `++a` diz ao compilador que você deseja atribuir 1 à `a` antes de atribuí-la à `b` (o ++ está na frente por isso) ja a outra, está dizendo que quer atribuir a e depois incrementá-lo. Isso também se aplica à `--`.
 
@@ -215,7 +215,7 @@ P.S.2: Quando for usar esses operadores você terá que saber fazer a tradução
 
 ![Tabela ASCII](https://github.com/o-peste/Low-level-course/blob/master/imagens/ascii.png)
 
-Esta imagem é pra ajudar no processo de aprendizgem, não precisa decorá-la. Ela foi retirada do site: https://pt.wikipedia.org/wiki/Ficheiro:ASCII-Table.svg
+Esta imagem é pra ajudar no processo de aprendizagem, não precisa decorá-la. Ela foi retirada do site: https://pt.wikipedia.org/wiki/Ficheiro:ASCII-Table.svg
 
 Lavando em consideração que "0" é 110000 e "1" é 110001, vamos ver os operadores:
 

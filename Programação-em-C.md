@@ -248,3 +248,7 @@ Alguns que não tem uma classificação:
 * Retorna o tamanho de uma variável | sizeof() | a = sizeof(1) | a = 4 (número de bytes)
 * Retorna o endereço de qualquer variável (preenchida também) | & | a = &b | a = endereçodavariavel
 * Se uma condição for veradeira adicione x(1) senão y(2) | ?: | a = 1 > 2 ? 1:2 | a = 2
+
+O programa misc.c exemplifica todos esses casos.
+
+***

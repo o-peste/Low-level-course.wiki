@@ -46,4 +46,4 @@ Quando você habilita para rotear sua internet para alguém, todas as requisiç�
 
 ### Como impedir?
 
-Primeiramente, evite ao máximo logar-se em redes públicas, é extremamente fácil pegar dados de pessoas nessas redes. Em segundo lugar, se você precisar ou quiser se arriscar, use uma vpn (não vou ensinar como usar, pois existem vários tutoriais na internet sobre isso) ou só entre em sites HTTPS, pois, esses sites criptografam seus dados, tornando inviável a obtenção de senhas (não impossível, só inviável).
+Primeiramente, evite ao máximo logar-se em redes públicas, é extremamente fácil pegar dados de pessoas nessas redes. Em segundo lugar, se você precisar ou quiser se arriscar, use um cliente ssh (não vou ensinar como usar, pois existem vários tutoriais na internet sobre isso) ou só entre em sites HTTPS, pois, esses sites criptografam seus dados, tornando inviável a obtenção de senhas (não impossível, só inviável).

@@ -1,6 +1,6 @@
 ## Links para as aulas
 
-[01](#Aula_01) - [02](#Aula_02)
+[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03) - 
 
 ## Aula_01
 
@@ -129,5 +129,89 @@ Você já se perguntou como o sistema operacional maneja os programas que estão
 Ela foi retirada do site (com algumas modificações): https://ph7spot.com/introduction-unix-signals-system-calls/
 
 Veremos como realizar syscalls nas aulas de assembly e como funciona sua implementação nas de sistemas operacionais.
+
+***
+
+## Aula_03
+
+### O que veremos nessa aula
+
+Os tópicos apresentados nessa aula serão:
+
+* Sistema binário
+
+### Bases numéricas
+
+O sistema binário não passa de uma forma de representar valores, porém, usando apenas 2 símbolos, um sistema de **base dois**. Calma, como assim? Quando nós estamos fazendo contas básicas, como, quantos itens faltam para comprar? Ou quantas janelas tenho em casa? Estamos usando um sistema de base dez, o sistema decimal, ele se utiliza de dez dígitos para representar todos os números, então, quando escrevemos 123 (cento e vinte três) estamos, na realidade, escrevendo de uma forma abreviada isso: 1x10² + 2x10¹ + 3x10⁰ . Achou complexo? Mas não é, perceba que você só esta dizendo: Na primeira casa (à direita) quero que haja três itens (3x1 ou 3x10⁰); Na segunda casa quero que haja 20 itens (2x10 ou 2x10¹); Na terceira casa quero que haja 100 itens (1x100 ou 1x10²). Percebeu que o 10 está em potência? Isso ocorre porque temos 10 símbolos para representar números. Então se fossemos contar ficaria assim 0,1,2,3,4,5,6,7,8,9... Mas e agora? Como continuar se não há um símbolo que represente o próximo número? Agora você me diz, claro que tem, é o 10, não é? Quase isso, o 10 não é um simbolo como os que contamos, ele é uma mistura, porque se fossemos criar símbolos para cada número, em pouquíssimo tempo já não conseguiriamos lembra-los, então precisamos de uma forma flexível de usar somente dez símbolos, e ainda poder contar grandes quantidades. Assim, o 10 é só uma forma de falar: Cheguei no décimo número, então eu tenho uma vez dez (1x10) e mais nada (0x10). Só que precisa estar aumentando conforme as casas, senão chegaríamos ao 100, e não teríamos como contar. Então fazemos potências, ao invés de 1x10 e 0x10, temos 1x10¹ e 0x10⁰.
+
+### O sistema binário
+
+Considerando o conceito de bases numéricas, consegue adivinhar como um sistema de base dois funciona? Pense um pouco e depois veja a resposta abaixo.
+
+O sistema de base dois, por convenção, usa os símbolos 0 e 1 (poderiam ser quaisquer símbolos, lembre-se que isso é somente uma representação) e em cada casa temos uma potência de dois, então o número 10, em binário, significa 2, pois ele representa: 1x2¹ e 0x2⁰. Uma contagem em sistema binário ficaria assim 0,1... E agora? vamos usar o mesmo método que usamos no sistema binário, nós temos 2 itens? Então esse próximo número é 1x2 + 0x2, mas precisamos de mais casas conforme o número cresce, então usamos potências, 1x2¹ e 0x2⁰.
+
+### Conversão
+
+Assim, se você quer transformar um número de base 2 para base 10, siga essa fórmula em cada casa do número: número_na_casa(0 ou 1) X 2 Elevado ao número_da_casa - 1 (o "-1" é pelo fato da contagem começar em 0 e não em 1).
+
+Exemplo: 10010 -> 1x2⁵⁻¹ + 0x2⁴⁻¹ + 0x2³⁻¹ + 1x2²⁻¹ + 0x2¹⁻¹
+
+E se quiser transformar de decimal para binário, divida o número decimal sucessivamente por dois, os restos das divisões serão os números binários:
+
+![Divisões ](https://github.com/o-peste/Low-level-course/blob/master/imagens/%C3%ADndice.png)
+
+(retirado so site: https://www.sofazquemsabe.com/2011/05/conversao-de-numeros-decimais-em.html)
+
+### Operações aritméticas
+
+Vamos ver como fazer alguns cálculos básicos com números binários (os mesmos feitos na ULA -> unidade logica e aritmética): Muitas informações aqui contidas foram retiradas do site: http://producao.virtual.ufpb.br/books/camyle/introducao-a-computacao-livro/livro/livro.chunked/ch03s05.html (Universidade Federal da Paraíba)
+
+P.S.: Estarei reforçando algo bem simples, as mesmas regras aritméticas válidas para a base decimal, valem para a base binária, ou seja, o cálculo muda somente em alguns detalhes.
+
+Soma: Quando fazemos somas na base decimal, às vezes, tempos que adicionar o restando do número na próxima parte da soma, no sistema binário não é diferente:
+
+* 0 + 0 = 0
+* 0 + 1 = 1
+* 1 + 0 = 1
+* 1 + 1 = 0 (e “vai um” para o dígito de ordem superior)
+* 1 + 1 + 1 = 1 (e “vai um” para o dígito de ordem superior)
+
+Exemplo: 
+
+![soma](https://github.com/o-peste/Low-level-course/blob/master/imagens/bin1.png)
+
+Subtração: Quando fazemos subtrações na base decimal, às vezes, temos que "emprestar" uma certa quantia do próximo número, no sistema binário não é diferente.
+
+* 0 - 0 = 0
+* 0 - 1 = 1 (“vem um do próximo”)
+* 1 - 0 = 1
+* 1 - 1 = 0
+
+Exemplo:
+
+![Subtração](https://github.com/o-peste/Low-level-course/blob/master/imagens/bin2.png)
+
+### Complemento de 2
+
+Talvez você esteja se perguntando, mas e os números negativos? E é sobre isso que vamos falar agora. O computador somente entende 0s e 1s, então, ele não conseguiria entender "-0110010" como nós estamos acostumados a escrever, isso porque o processador é feito por transistores ( as peças que formam as portas lógicas), que variam entre desligado e ligado, percebeu a semelhança? O sistema binário é usado nos computadores porque ele pode representar quando um transistor está ligado e o outro desligado (haverá uma aula somente sobre isso), mas nós não temos um terceiro estado para representar o "-". Então surgiu o bit de sinal, onde o primeiro dígito de um número binário (o dígito mais a esquerda, o mais significativo) representaria "positivo" (0) ou "negativo" (1). Porém, cálculos algébricos com esse modelo eram dificeis e havia duas representações para o "0" (10000000 e 00000000). Então surgiu o complemento de 1, em que, para fazer a transformação de um número positivo para um negativo, somente era necessário inverter seus bits (operação ~ para quem fez a aula de programação em C). Ou seja, o número 01101 ficaria 10010 negativo. Só que ainda havia o problema de duas representações de "0" (00000000 e 11111111). E assim, surgiu o complemento de 2, nele, para fazer a transformação de um número positivo para negativo, seguiriamos as etapas do complemento de 1, e ao final, adicionariamos 1 ao número, isso resolve o problema do zero duplicado, pois com a transformação do complemento de 1 o número ficaria "11111111" (oito casas -> um byte convencional) e ao adicionarmos 1, ele passaria a ter mais uma casa e as outras zeradas "100000000" (nove casas), e a primeira seria descartada, ficando "00000000" (oito casas). Esse último modelo é tão bem aceito que é empregado na maioria dos computadores modernos, pois, é utilizado somente um circuito para calcular tanto números com sinal quanto sem sinal (na ULA), e não só isso, permite usar o mesmo circuito para somar e subtrair, tornando os sistemas muito mais simples e rápidos.
+
+Para uma explicação mais histórica e detalhada, veja: https://medium.com/@jeanfelipemartinsdacosta/sinal-magnitude-bit-de-sinal-complemento-de-1-e-complemento-de-2-a1d32045ab18
+
+### Multiplicação e Divisão
+
+O processo é identico a multiplicação em base decimal:
+
+* 0 x 0 = 0
+* 0 x 1 = 0
+* 1 x 0 = 0
+* 1 x 1 = 1
+
+Exemplo:
+
+![Multiplicação](https://github.com/o-peste/Low-level-course/blob/master/imagens/bin3.png)
+
+### E pro computador?
+
+Ele pode fazer multiplicações através da soma, como: 12x2 -> 12 + 12; E divisões através da subtração, como em: 16/4 -> 16-4 = 12-4 = 8-4 = 4-4 = 0 a quantidade de subtrações é o resultado da divisão. Então, um computador (na realidade o processador) pode realizar todas essas operações somente com o circuito de soma, economizando em muitos aspectos, como custo e tempo.
 
 ***

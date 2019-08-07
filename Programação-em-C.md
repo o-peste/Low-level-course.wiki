@@ -1,5 +1,5 @@
 ## Links para as aulas:
-[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03)
+[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03) - [04](#Aula_04) -
 
 ## Aula_01
 
@@ -248,7 +248,60 @@ Alguns que não tem uma classificação:
 * Retorna o tamanho de uma variável | sizeof() | a = sizeof(1) | a = 4 (número de bytes)
 * Retorna o endereço de qualquer variável (preenchida também) | & | a = &b | a = endereçodavariavel
 * Se uma condição for veradeira adicione x(1) senão y(2) | ?: | a = 1 > 2 ? 1:2 | a = 2
+* Cria um ponteiro | * | int *a | a = Null -> Não se preocupe com isso agora, será explicado em aulas futuras
+* Retorna o endereço de memória de uma variável | & | c = &b | c = "algumendereçodememória" -> "c" precisa ser um ponteiro
 
 O programa misc.c exemplifica todos esses casos.
+
+***
+
+## Aula_04
+
+### O que temos de novo?
+
+Nessa aula vamos ver algo extremamente fundamental: Estruturas de controle. De quebra ainda veremos uma função nova (scanf) pela qual iremos começar.
+
+### O que é esse scanf?
+
+Na grande maioria dos programas iremos precisar receber informações do usuário. Uma das formas de empregar isso em C é utilizando a função scanf, embora futuramente veremos que não é a melhor forma. Sua chamada segue esse modelo: scanf("expressão",argumentos) -> Quando chamada, a função irá esperar que o usuário escreva algum dado no formato passado em "expressão". os formatos disponíveis são os mesmos da função printf: %d, %f, %c, %s. Esses dados serão então colocados na variável passada em "argumentos", porém aqui há um detalhe importante, a variável tem que ser precedida pelo operador "&" para que a função entenda que você não quer usar o valor dentro da variável, e sim seu espaço.
+
+Exemplo: Execute e teste o programa scanf.c
+
+### Estruturas condicionais: if-else
+
+Haverão vezes em que seu programa precisará tomar certas decisões, podendo essas partir de informações passadas pelo usuário, pegas dos sistemas, expressões, etc. Para isso existem as estruturas condicionais, que verificam uma condição e a partir da veracidade, escolhem o código a ser executado. A mais famosa delas (e essa existe na maioria das linguagens, se não em todas) é o if-else, que segue este modelo:
+
+if (condição){código a ser executado;}
+
+else{código a ser executado;}
+
+A leitura é feita assim:"se esta condição for verdadeira execute este código, senão, execute este". Alguns detalhes sobre essa estrutura:
+
+* O else não é obrigatório, então podemos usar o if em verificações simples.
+* Pode haver vários if's e else's dentro de outros, isso, em computação, é chamado de if encadeado (ou mais genericamente de estruturas encadeadas).
+* O else vai responder sempre ao if mais próximo, ou seja, no mesmo "bloco"
+
+O programa estruturas.c exemplifica o uso de if e else.
+
+### Switch case: o if else refinado
+
+Muito usado em códigos com menu, essa estrutura avalia uma variável, e quando determinado valor é obtido, executa-se determinado código. Mas vamos ao modelo para facilitar:
+
+Switch(variável){
+
+case algumvalor:execute este código;
+
+case outrovalor:execute este código;
+
+default:caso não seja nenhum daqueles, execute este;
+
+}
+
+Algumas considerações sobre esta estrutura:
+
+* Há uma palavra-chave muito importante que deve ser usada sempre que terminar um case: `break`. Isso porque, caso ela não seja utilizada, o switch irá continuar as verificações e quando chegar em "default" irá executa-lo.
+* O case pode ter várias linhas sem precisar de "{}" fazendo dele uma exceção à regra dos blocos.
+
+O programa switch.c exemplifica o uso dessa estrutura.
 
 ***

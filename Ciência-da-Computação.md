@@ -1,6 +1,6 @@
 ## Links para as aulas
 
-[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03) - 
+[01](#Aula_01) - [02](#Aula_02) - [03](#Aula_03) - [04](#Aula_04) - 
 
 ## Aula_01
 
@@ -215,3 +215,46 @@ Exemplo:
 Ele pode fazer multiplicações através da soma, como: 12x2 -> 12 + 12; E divisões através da subtração, como em: 16/4 -> 16-4 = 12-4 = 8-4 = 4-4 = 0 a quantidade de subtrações é o resultado da divisão. Então, um computador (na realidade o processador) pode realizar todas essas operações somente com o circuito de soma, economizando em muitos aspectos, como custo e tempo.
 
 ***
+
+## Aula_04
+
+### Olá mundo!
+
+Vamos a mais uma aula de ciência da computação, com um tema muitíssimo util e que tornará o entendimento de materias mais faceis daqui pra frente, ou mais difíceis se você não entender, então preste atenção. Nessa aula veremos:
+
+* Introdução ao processador
+
+Antes de começarmos essa aula, gostaría de recomendar uma série de videos sobre computação, um "crash cours"e (algo como um curso bem rápido e geral). Infelizmente ele está em inglês, porém, tem legendas em português: https://www.youtube.com/watch?v=tpIctyqH29Q&list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo
+
+Então vamos lá ;)
+
+### Tudo juntinho
+
+Você ja se perguntou como todo o computador consegue funcionar em perfeita harmonia? À primeira vista, tudo isso parece muito mágico, até para alguns programadores isso pode ser um mistério, mas é tudo ciência, uma forma de dar vida a circuitos usando eletricidade! Existem muitas formas de manter a conexão entre esses diversos dispositivos, mas o que nos interessa agora é o essêncial. Para isso precisamos ter uma breve noção sobre quais são os componentes básicos de qualquer sistema computacional. São eles: CPU (ULA, UC e registradores -> aos quais veremos agora) e memória (registradores e RAM -> Random Acess Memory).
+
+### Processando...
+
+Na aula de máquinas virtuais e camadas de abstração vimos um pouco sobre o processador, onde cito brevemente o nome de suas estruturas e um pouco sobre sua função, agora veremos em detalhes como a estrutura do processador funciona:
+
+![Estrutura básica](https://github.com/o-peste/Low-level-course/blob/master/imagens/%C3%ADndice.png)
+
+Essa imagem é do site: https://www.computerscience.gcse.guru/theory/von-neumann-architecture
+
+Esta estrutura foi desenvolvida por Von Neuman em 1945, e mesmo após tanto tempo, é usada na maioria dos computadores modernos. Nela estam:
+
+* A ULA -> Unidade lógica e aritmética, ela é responsável pelos cálculos e processos lógicos com os dados passados pela unidade de controle através dos registradores (já veremos).
+* A UC -> Unidade de controle, ela é responsável por conter e executar os comandos da ISA (Instrution set architeture).
+* Os registradores são unidades de memória muito velozes que armazenam valores para processamento.
+* Memória ram -> A memória de acesso aleatório é usada para armazenar dados que não estão em processamento (mais lenta que os regitradores).
+
+### Dentro deles
+
+Todos esses componentes tem uma origem em comum... São todos circuitos com entradas lógicas. Complexo? então vem pra explicação -> Todos sabemos o que são circuitos, vários pequenos componentes, unidos em uma placa e desempenhando funções distintas, que num todo geram a finalidade que queremos. A novidade são as entradas lógicas, não vou entrar em detalhes sobre elas, pois, haverá uma aula somente sobre isso, mas no geral, são formadas por um conjunto de transistores (peças que podem "ligar" e "desligar" dependendo da situação) e alimentadas por uma fonte de energia, quando um transistor está desligado, ele é um bit 0, e quando ligado 1, assim podemos arranja-los de forma que haja um cabo para entrar um bit, e fazer alguma operação (isso de uma forma bem simplificada, diria até rudimentar).
+
+### Entre eles 
+
+O que mantem esses circuitos se comunincando são os barramentos, podemos vê-los como vários cabos que conectam as estrutras feitas de entradas lógicas, assim, a unidade de controle pode passar valores para os registradores, a ULA pode operar sobre eles, eles podem passar essas informações para a memória RAM, enfim, esses barramentos promovem um **caminho de dados**, uma ordem pela qual a informação passa.
+
+### Eu lembro!
+
+A memória ram segue o padrão de entradas lógicas também, com pequenas diferenças para armazenar valores, e cada estrutura dessas podendo armazenar uma certa quantidade de informação, geralmente 1 byte, é referênciada por um endereço de memória (também haverá uma aula somente sobre isso), para que o processador mantenha o rastreamento de onde essas informações estão, esse endereço é binário, assim como qualquer dado guardado na memória. Ela é muito usada para carregar dados do disco rígido, permitindo o processamento mais veloz das informações.

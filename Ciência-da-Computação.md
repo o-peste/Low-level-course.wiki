@@ -224,7 +224,7 @@ Vamos a mais uma aula de ciência da computação, com um tema muitíssimo util 
 
 * Introdução ao processador
 
-Antes de começarmos essa aula, gostaría de recomendar uma série de videos sobre computação, um "crash cours"e (algo como um curso bem rápido e geral). Infelizmente ele está em inglês, porém, tem legendas em português: https://www.youtube.com/watch?v=tpIctyqH29Q&list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo
+Antes de começarmos essa aula, gostaría de recomendar uma série de videos sobre computação, um "crash course" (algo como um curso bem rápido e geral). Infelizmente ele está em inglês, porém, tem legendas em português: https://www.youtube.com/watch?v=tpIctyqH29Q&list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo
 
 Então vamos lá ;)
 
